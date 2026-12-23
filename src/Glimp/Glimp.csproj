@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <!-- .NET Framework 4.8 zit in Windows 10 (1903+), Windows 11 en Server 2022+ en wordt via Windows Update gepatcht. -->
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\glimp.ico</ApplicationIcon>
+    <AssemblyName>Glimp</AssemblyName>
+    <RootNamespace>Glimp</RootNamespace>
+    <Product>Glimp</Product>
+    <Version>1.1.1</Version>
+    <Prefer32Bit>false</Prefer32Bit>
+    <Company>Open Atlas Studio</Company>
+    <Copyright>© 2026 Open Atlas Studio</Copyright>
+    <Description>Schermafbeeldingen maken en bewerken</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\glimp.ico" />
+  </ItemGroup>
+
+  <!-- Alles hieronder zit in Windows / .NET Framework zelf: geen losse DLL's naast de exe. -->
+  <ItemGroup>
+    <Reference Include="System.Printing" />
+    <Reference Include="ReachFramework" />
+    <!-- WinRT-definities (OCR, MSIX-opstarttaak), alleen nodig bij het compileren: er komt niets van in de uitvoer;
+         de echte WinRT-onderdelen zitten in Windows zelf. -->
+    <PackageReference Include="Microsoft.Windows.SDK.Contracts" Version="10.0.19041.1" ExcludeAssets="runtime" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>

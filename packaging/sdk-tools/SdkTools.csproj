@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Alleen bouwgereedschap: haalt makeappx, makepri en signtool op als er geen Windows SDK is. Komt niet in Glimp terecht. -->
+  <PropertyGroup><TargetFramework>net48</TargetFramework></PropertyGroup>
+  <ItemGroup><PackageDownload Include="Microsoft.Windows.SDK.BuildTools" Version="[10.0.28000.3231]" /></ItemGroup>
+</Project>

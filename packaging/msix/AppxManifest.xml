@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MSIX-pakket voor de Microsoft Store.
+  Vervang bij Identity de waarden Name en Publisher door wat Partner Center toont onder
+  "Product identity" (Productbeheer > Productidentiteit). PublisherDisplayName idem.
+  Version wordt door build.ps1 automatisch gezet.
+  Teksten (ms-resource:) staan per taal in Strings/<taal>/Resources.resw; build.ps1 maakt daar resources.pri van.
+  MinVersion = Windows 10 1903: de eerste versie met .NET Framework 4.8.
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap desktop rescap">
+
+  <Identity Name="VUL-IN.Glimp" Publisher="CN=VUL-IN-PUBLISHER-ID" Version="1.1.1.0" ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>Glimp</DisplayName>
+    <PublisherDisplayName>Open Atlas Studio</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <Description>ms-resource:AppDescription</Description>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.18362.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-US" />
+    <Resource Language="nl-NL" />
+    <Resource Language="de-DE" />
+  </Resources>
+
+  <Applications>
+    <Application Id="Glimp" Executable="Glimp.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="Glimp"
+        Description="ms-resource:AppDescription"
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
+      </uap:VisualElements>
+      <Extensions>
+        <!-- Uit bij installatie; Glimp zet hem zelf aan volgens de instelling "Starten met Windows". -->
+        <desktop:Extension Category="windows.startupTask" Executable="Glimp.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="GlimpStartup" Enabled="false" DisplayName="Glimp" />
+        </desktop:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

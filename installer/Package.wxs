@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Per-machine MSI voor uitrol op RDS-servers (en via Intune/SCCM/GPO).
+  - Installeert naar Program Files\Glimp
+  - Start voor elke gebruiker automatisch bij aanmelden (HKLM Run, met de optie autostart;
+    gebruikers kunnen het in de instellingen uitzetten)
+  - Optioneel: AUTOSTART=0 op de opdrachtregel om automatisch starten niet in te stellen
+  - Stille installatie:  msiexec /i Glimp.msi /qn
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Glimp" Manufacturer="Open Atlas Studio" Version="$(var.ProductVersion)"
+           UpgradeCode="7B1E4C2A-5D3F-4E8B-9A61-2C7D8E9F0A1B" Scope="perMachine" Language="1043" Codepage="1252">
+    <MajorUpgrade DowngradeErrorMessage="Er is al een nieuwere versie van Glimp geïnstalleerd." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="GlimpIcon" SourceFile="..\src\Glimp\Assets\glimp.ico" />
+    <Property Id="ARPPRODUCTICON" Value="GlimpIcon" />
+    <Property Id="AUTOSTART" Value="1" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="Glimp" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Component Id="StartMenuShortcut" Guid="3E0B5F7A-9C21-4D6E-8B3A-1F2E4D5C6B7A">
+        <Shortcut Id="GlimpShortcut" Name="Glimp" Description="Schermafbeeldingen maken en bewerken"
+                  Target="[INSTALLFOLDER]Glimp.exe" Arguments="--settings" WorkingDirectory="INSTALLFOLDER" Icon="GlimpIcon" />
+        <RegistryValue Root="HKLM" Key="Software\Glimp" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+
+    <Component Id="AutostartAllUsers" Directory="INSTALLFOLDER" Guid="9A4C2E6B-1D3F-4B5A-8C7E-6F1A2B3C4D5E" Condition="AUTOSTART = 1">
+      <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="Glimp"
+                     Type="string" Value="&quot;[INSTALLFOLDER]Glimp.exe&quot; --autostart" KeyPath="yes" />
+    </Component>
+
+    <Feature Id="Main" Title="Glimp" Level="1">
+      <Files Directory="INSTALLFOLDER" Include="$(var.PublishDir)\**" />
+      <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="AutostartAllUsers" />
+    </Feature>
+  </Package>
+</Wix>

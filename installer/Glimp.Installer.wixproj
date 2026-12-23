@@ -1,0 +1,17 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <!-- Bouwt Glimp.msi (per machine) uit de map die build.ps1 publiceert. Alleen op Windows te bouwen. -->
+  <PropertyGroup>
+    <OutputName>Glimp</OutputName>
+    <PublishDir Condition="'$(PublishDir)' == ''">..\out\publish</PublishDir>
+    <ProductVersion Condition="'$(ProductVersion)' == ''">1.1.1</ProductVersion>
+    <DefineConstants>PublishDir=$(PublishDir);ProductVersion=$(ProductVersion)</DefineConstants>
+    <SuppressValidation>false</SuppressValidation>
+    <!-- 64-bits pakket: anders belandt de HKLM Run-regel in WOW6432Node en ziet de (64-bits) app hem niet. -->
+    <InstallerPlatform>x64</InstallerPlatform>
+    <!-- Startmenu-snelkoppeling met HKLM-sleutel als KeyPath is gangbaar bij een perMachine-pakket. -->
+    <SuppressIces>ICE38;ICE43;ICE57</SuppressIces>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="WixToolset.Util.wixext" Version="5.0.2" />
+  </ItemGroup>
+</Project>

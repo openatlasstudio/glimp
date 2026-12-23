@@ -1,0 +1,49 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # nodig om bij een tag een release te maken
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x   # alleen bouwgereedschap; de app zelf draait op .NET Framework 4.8 uit Windows
+      - name: Versie bepalen
+        id: v
+        shell: pwsh
+        run: |
+          if ("${{ github.ref }}" -like "refs/tags/v*") { $v = "${{ github.ref_name }}".TrimStart('v') } else { $v = "1.0.${{ github.run_number }}" }
+          "version=$v" >> $env:GITHUB_OUTPUT
+      - name: Bouwen
+        shell: pwsh
+        run: ./build.ps1 -Version ${{ steps.v.outputs.version }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Glimp-${{ steps.v.outputs.version }}
+          path: |
+            out/*.zip
+            out/*.msi
+            out/*.msix
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Glimp ${{ steps.v.outputs.version }}
+          body: |
+            Take a screenshot, mark it up on the spot and hide private details. Everything stays on your PC.
+
+            Download the zip, unpack it and start `Glimp.exe`. There is nothing to install. It works on Windows 10 (1903 or later) and Windows 11.
+
+            The app is not signed yet, so Windows may show a warning the first time. The privacy scan can miss something, so always check the result yourself.
+          fail_on_unmatched_files: true
+          files: out/*.zip   # MSI en MSIX pas als ze op een echte pc zijn getest

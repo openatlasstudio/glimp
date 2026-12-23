@@ -1,0 +1,11 @@
+* text=auto
+*.png binary
+*.ico binary
+# Niet in de openbare export (tools/export-public.ps1)
+/CLAUDE.md export-ignore
+/docs/STORE.md export-ignore
+/docs/store export-ignore
+/docs/ontwerp.png export-ignore
+/docs/instellingen.png export-ignore
+/tools/design export-ignore
+/tools/export-public.ps1 export-ignore
